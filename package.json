@@ -1,0 +1,66 @@
+{
+  "name": "secab-couplage-expert-premium",
+  "version": "50.0.0",
+  "private": true,
+  "description": "SECAB Couplage Expert Premium V50 - synchronisation Google Drive simplifiée par dossier Android SAF, import automatique Windows, suivi et reprise sans API Google Cloud.",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "electron .",
+    "dist:win": "npm run dist:win:installer && npm run dist:win:portable",
+    "android:sync": "npm run build && cap sync android",
+    "android:debug": "npm run android:sync && cd android && gradlew.bat assembleDebug",
+    "dist:win:installer": "npm run build && electron-builder --win nsis --publish never --config.win.artifactName=SECAB-Couplage-Expert-Premium-Setup-${version}-${arch}.${ext}",
+    "dist:win:portable": "npm run build && electron-builder --win portable --publish never --config.win.artifactName=SECAB-Couplage-Expert-Premium-Portable-${version}-${arch}.${ext}"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.0",
+    "@capacitor/core": "6.2.0",
+    "@capacitor/filesystem": "6.0.1",
+    "@capacitor/geolocation": "6.1.0",
+    "docx": "9.5.1",
+    "jszip": "3.10.1",
+    "leaflet": "^1.9.4",
+    "pdf-lib": "1.17.1",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.0",
+    "@vitejs/plugin-react": "4.3.1",
+    "electron": "31.7.7",
+    "electron-builder": "25.1.8",
+    "vite": "5.4.11"
+  },
+  "build": {
+    "appId": "re.secab.couplage.expert",
+    "productName": "SECAB Couplage Expert Premium",
+    "directories": {
+      "output": "release/windows"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-win32-x64-msvc": "4.62.2"
+  }
+}

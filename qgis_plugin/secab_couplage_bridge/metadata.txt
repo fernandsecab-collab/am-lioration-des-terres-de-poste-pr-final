@@ -1,0 +1,9 @@
+[general]
+name=SECAB Couplage Bridge
+qgisMinimumVersion=3.28
+description=Importe automatiquement les bundles QGIS générés par SECAB Couplage Expert.
+version=1.0.0
+author=SECAB
+email=contact@secab.re
+category=Vector
+about=Charge les couches affaire, implantation, parcelles, photos, cadastre et contraintes depuis un dossier exporté par SECAB Couplage Expert.
