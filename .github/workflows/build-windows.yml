@@ -1,0 +1,42 @@
+name: Windows Electron Build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Configure npm
+        shell: pwsh
+        run: |
+          npm config set registry https://registry.npmjs.org/
+          npm config set fetch-retries 5
+          npm config set fetch-retry-mintimeout 20000
+          npm config set fetch-retry-maxtimeout 120000
+      - name: Install dependencies
+        shell: pwsh
+        run: npm ci --include=dev --legacy-peer-deps --no-audit --no-fund
+      - name: Build setup and portable
+        shell: pwsh
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run dist:win
+      - name: Upload Windows Setup
+        uses: actions/upload-artifact@v4
+        with:
+          name: SECAB-Couplage-Expert-V50-Windows-Setup
+          path: release/windows/*Setup*.exe
+          if-no-files-found: error
+      - name: Upload Windows Portable
+        uses: actions/upload-artifact@v4
+        with:
+          name: SECAB-Couplage-Expert-V50-Windows-Portable
+          path: release/windows/*Portable*.exe
+          if-no-files-found: error
